@@ -2,6 +2,13 @@
 
 A repository for the age-old example use-case of a To-Do or Task application written in Microsoft's .Net framework using [Clean Coding](cleancoders.com) practices and [Extreme Programming (XP)](https://martinfowler.com/bliki/ExtremeProgramming.html) principles.
 
+## Prerequisites
+
+- [.NET SDK 10.0](https://dotnet.microsoft.com/download) (LTS) — the repo pins the SDK via `global.json`.
+- [Node.js 22+](https://nodejs.org/) for the Playwright end-to-end tests.
+
+Common commands are wired up as npm scripts (see `package.json`): `npm run tasks:test` (unit tests), `npm run tasksapi:run` (start the API), and `npm run tasksapi:test` (Playwright API tests).
+
 ## Getting Started
 
 Here's how this project is getting started.

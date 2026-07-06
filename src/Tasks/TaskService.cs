@@ -5,16 +5,13 @@ public class TaskService
   private int _taskCount = 0;
   public TaskService() { }
 
-  public Task CreateTask(string taskTitle)
+  public TaskItem CreateTask(string taskTitle)
   {
-    if (string.IsNullOrEmpty(taskTitle))
-    {
-        throw new ArgumentNullException("Task Title cannot be null or empty.");
-    }
+    ArgumentException.ThrowIfNullOrEmpty(taskTitle);
 
     _taskCount++;
 
-    return new Task(taskTitle);
+    return new TaskItem(taskTitle);
   }
 
   public int TaskCount()
@@ -22,8 +19,8 @@ public class TaskService
     return _taskCount;
   }
 
-  internal IEnumerable<Task> GetTasks()
+  internal IEnumerable<TaskItem> GetTasks()
   {
-    return (new List<Task>()).AsEnumerable<Task>();
+    return Enumerable.Empty<TaskItem>();
   }
 }

@@ -19,17 +19,17 @@ public class TaskServiceTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    public void Create_Task_Requires_NonEmpty_Title(string taskTitle)
+    public void Create_Task_Requires_NonEmpty_Title(string? taskTitle)
     {
         // Given
         var taskService = new TaskService();
 
         // When
-        var exception = Record.Exception(() => taskService.CreateTask(taskTitle));
+        var exception = Record.Exception(() => taskService.CreateTask(taskTitle!));
 
         // Then
         Assert.NotNull(exception);
-        Assert.IsType<ArgumentNullException>(exception);
+        Assert.IsAssignableFrom<ArgumentException>(exception);
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class TaskServiceTests
         var taskService = new TaskService();
 
         // When
-        IEnumerable<Task> tasks = taskService.GetTasks();
+        IEnumerable<TaskItem> tasks = taskService.GetTasks();
 
         // Assert
         Assert.Empty(tasks);
