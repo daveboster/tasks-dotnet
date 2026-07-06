@@ -1,7 +1,8 @@
 namespace Tasks;
-public class Task
+
+public class TaskItem
 {
-  public Task(string title)
+  public TaskItem(string title)
   {
     Title = title;
   }
